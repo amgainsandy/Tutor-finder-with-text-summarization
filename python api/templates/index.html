@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Text Summarizer</title>
+    <link rel="stylesheet" href="../static/styles.css">
+    <link rel="icon" href="{{ url_for('static', filename='favicon.ico') }}" type="image/x-icon">
+
+</head>
+<body>
+    <div class="container">
+        <h1>Text Summarizer</h1>
+        <form id="summarize-form">
+            <label for="input-type">Select Input Type:</label>
+            <select id="input-type" name="input_type" required>
+                <option value="1">Enter Text</option>
+                <!-- <option value="2">Upload .txt File</option>
+                <option value="3">Upload PDF File</option>
+                <option value="4">Enter Wikipedia URL</option> -->
+            </select>
+
+            <div id="text-input">
+                <label for="text">Enter your text:</label>
+                <textarea id="text" rows="10" placeholder="Enter the text you want to summarize" required></textarea>
+            </div>
+
+            <!-- <div id="file-input" style="display: none;">
+                <label for="file">Choose a text file:</label>
+                <input type="file" id="file" accept=".txt" />
+            </div>
+
+            <div id="pdf-input" style="display: none;">
+                <label for="file">Choose a PDF file:</label>
+                <input type="file" id="pdf" accept=".pdf" />
+            </div>
+
+            <div id="url-input" style="display: none;">
+                <label for="url">Enter Wikipedia URL:</label>
+                <input type="url" id="url" placeholder="Enter the URL" />
+            </div> -->
+
+            <button type="submit">Summarize</button>
+        </form>
+
+        <div class="result" id="result" style="display: none;">
+            <h3>Summary</h3>
+            <p id="summary-text"></p>
+            <!-- <p><strong>Original Word Count:</strong> <span id="original-word-count"></span></p>
+            <p><strong>Summary Word Count:</strong> <span id="summary-word-count"></span></p> -->
+        </div>
+
+        <div class="error" id="error-message" style="display: none;">
+            <p>Something went wrong. Please try again!</p>
+        </div>
+    </div>
+    <script src="../static/script.js"></script>
+</body>
+</html>
